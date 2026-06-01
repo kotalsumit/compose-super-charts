@@ -2,7 +2,7 @@
 
 This file tracks release-ready changes in Compose Super Charts. Keep entries short, specific, and useful for people deciding what to test or contribute next.
 
-## 1.1.0 - 2026-05-30
+## 1.1.1 - 2026-06-01
 
 ### Charts
 - Added area chart support using the line chart data model with fill enabled by default.
