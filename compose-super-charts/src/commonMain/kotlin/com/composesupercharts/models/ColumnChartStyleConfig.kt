@@ -51,9 +51,13 @@ data class ColumnChartStyleConfig(
     val legendBarRadius: Dp = 2.dp,
     val tooltipAutoDismissMs: Long? = null,
     val showTooltipCloseButton: Boolean = false,
+    val tooltipAnchor: TooltipAnchor = TooltipAnchor.AUTO,
+    val tooltipOverflowStrategy: TooltipOverflowStrategy = TooltipOverflowStrategy.SHIFT_INSIDE,
     val xAxisLabelRotation: Float = -45f,
     val animationDuration: Int = 500,
     val showValueLabels: Boolean = false,
     val allowLegendToggle: Boolean = false,
-    val valueFormatter: ((Float) -> String)? = null
+    val valueFormatter: ((Float) -> String)? = null,
+    val yAxisTickFormatter: ((Float) -> String)? = null,
+    val yAxisTickProvider: ((maxY: Float, steps: Int) -> List<Float>)? = null
 )

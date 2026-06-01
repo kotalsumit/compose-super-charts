@@ -79,7 +79,11 @@ fun CandlestickChart(
                     verticalArrangement = Arrangement.SpaceBetween,
                     horizontalAlignment = Alignment.End
                 ) {
-                    val priceLabels = (0..5).map { i -> (minVal + (5 - i) * (range / 5)).toInt().toString() }
+                    val tickValues = config.yAxisTickProvider?.invoke(maxVal, 5)
+                        ?: (0..5).map { i -> minVal + (5 - i) * (range / 5) }
+                    val priceLabels = tickValues.map { value ->
+                        config.yAxisTickFormatter?.invoke(value) ?: value.toInt().toString()
+                    }
                     priceLabels.forEach { label ->
                         com.composesupercharts.components.atoms.ChartText(
                             text = label,
@@ -227,7 +231,9 @@ fun CandlestickChart(
                                 tooltipLabelTextStyle = config.tooltipLabelTextStyle,
                                 tooltipValueTextStyle = config.tooltipValueTextStyle,
                                 tooltipAutoDismissMs = config.tooltipAutoDismissMs,
-                                showTooltipCloseButton = config.showTooltipCloseButton
+                                showTooltipCloseButton = config.showTooltipCloseButton,
+                            tooltipAnchor = config.tooltipAnchor,
+                            tooltipOverflowStrategy = config.tooltipOverflowStrategy
                             ),
                             onClose = { selectedIndex = null }
                         )

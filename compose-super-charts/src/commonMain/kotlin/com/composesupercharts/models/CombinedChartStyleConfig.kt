@@ -33,6 +33,8 @@ data class CombinedChartStyleConfig(
     val tooltipValueTextStyle: TextStyle = TextStyle(color = Color.Black, fontSize = 12.sp, fontWeight = FontWeight.Medium),
     val tooltipAutoDismissMs: Long? = null,
     val showTooltipCloseButton: Boolean = false,
+    val tooltipAnchor: TooltipAnchor = TooltipAnchor.AUTO,
+    val tooltipOverflowStrategy: TooltipOverflowStrategy = TooltipOverflowStrategy.SHIFT_INSIDE,
     val showValueLabels: Boolean = false,
     val animationDuration: Int = 500,
     val valueFormatter: ((Float) -> String)? = null

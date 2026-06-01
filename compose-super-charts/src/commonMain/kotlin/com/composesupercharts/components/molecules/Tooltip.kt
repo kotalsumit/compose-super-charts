@@ -29,6 +29,8 @@ import com.composesupercharts.models.ChartPointData
 import com.composesupercharts.models.ChartStyleConfig
 import com.composesupercharts.models.TooltipLayoutMode
 import com.composesupercharts.models.TooltipBubbleData
+import com.composesupercharts.models.TooltipAnchor
+import com.composesupercharts.models.TooltipOverflowStrategy
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
@@ -81,19 +83,21 @@ fun HighlightAndTooltip(
             val parentWidth = constraints.maxWidth
             Box(
                 modifier = Modifier
-                    .offset { IntOffset(xPosition.toInt(), -10) }
+                    .offset { IntOffset(xPosition.toInt(), tooltipYOffset(config.tooltipAnchor)) }
                     .layout { measurable, constraints ->
                         val placeable = measurable.measure(constraints)
                         layout(placeable.width, placeable.height) {
-                            val desiredShift = when {
-                                isFirst -> 0
-                                isLast -> -placeable.width
-                                else -> -(placeable.width / 2)
-                            }
-                            val minShift = -xPosition.toInt()
-                            val maxShift = parentWidth - xPosition.toInt() - placeable.width
-                            val finalShift = if (maxShift < minShift) minShift else desiredShift.coerceIn(minShift, maxShift)
-                            placeable.placeRelative(finalShift, 0)
+                            placeable.placeRelative(
+                                tooltipXShift(
+                                    xPosition = xPosition,
+                                    parentWidth = parentWidth,
+                                    tooltipWidth = placeable.width,
+                                    isFirst = isFirst,
+                                    isLast = isLast,
+                                    strategy = config.tooltipOverflowStrategy
+                                ),
+                                0
+                            )
                         }
                     }
             ) {
@@ -130,27 +134,23 @@ fun TooltipBubble(
     BoxWithConstraints(modifier = Modifier.fillMaxWidth().zIndex(10f)) {
         val parentWidth = constraints.maxWidth
 
-        Box(modifier = Modifier.offset { IntOffset(xPosition.toInt(), -10) }) {
+        Box(modifier = Modifier.offset { IntOffset(xPosition.toInt(), tooltipYOffset(config.tooltipAnchor)) }) {
             ChartSurface(
                 modifier = Modifier
                     .layout { measurable, constraints ->
                         val placeable = measurable.measure(constraints)
                         layout(placeable.width, placeable.height) {
-                            val desiredShift = when {
-                                isFirst -> 0
-                                isLast -> -placeable.width
-                                else -> -(placeable.width / 2)
-                            }
-
-                            val minShift = -xPosition.toInt()
-                            val maxShift = parentWidth - xPosition.toInt() - placeable.width
-                            val finalShift = if (maxShift < minShift) {
-                                minShift
-                            } else {
-                                desiredShift.coerceIn(minShift, maxShift)
-                            }
-
-                            placeable.placeRelative(finalShift, 0)
+                            placeable.placeRelative(
+                                tooltipXShift(
+                                    xPosition = xPosition,
+                                    parentWidth = parentWidth,
+                                    tooltipWidth = placeable.width,
+                                    isFirst = isFirst,
+                                    isLast = isLast,
+                                    strategy = config.tooltipOverflowStrategy
+                                ),
+                                0
+                            )
                         }
                     },
                 backgroundColor = if (config.tooltipBackgroundColor == Color.Unspecified) Color.White else config.tooltipBackgroundColor.copy(alpha = 1f),
@@ -228,6 +228,50 @@ fun TooltipBubble(
                     }
                 }
             }
+        }
+    }
+}
+
+private fun tooltipYOffset(anchor: TooltipAnchor): Int {
+    return when (anchor) {
+        TooltipAnchor.AUTO,
+        TooltipAnchor.POINT_TOP -> -10
+        TooltipAnchor.POINT_BOTTOM -> 10
+        TooltipAnchor.CHART_TOP -> 0
+    }
+}
+
+private fun tooltipXShift(
+    xPosition: Float,
+    parentWidth: Int,
+    tooltipWidth: Int,
+    isFirst: Boolean,
+    isLast: Boolean,
+    strategy: TooltipOverflowStrategy
+): Int {
+    val anchorX = xPosition.toInt()
+    val centeredShift = -(tooltipWidth / 2)
+    val edgeAwareShift = when {
+        isFirst -> 0
+        isLast -> -tooltipWidth
+        else -> centeredShift
+    }
+
+    return when (strategy) {
+        TooltipOverflowStrategy.CLIP -> edgeAwareShift
+        TooltipOverflowStrategy.FLIP_SIDE -> {
+            val rightShift = 0
+            val leftShift = -tooltipWidth
+            when {
+                anchorX + tooltipWidth > parentWidth && anchorX - tooltipWidth >= 0 -> leftShift
+                anchorX + edgeAwareShift < 0 && anchorX + tooltipWidth <= parentWidth -> rightShift
+                else -> edgeAwareShift.coerceIn(-anchorX, parentWidth - anchorX - tooltipWidth)
+            }
+        }
+        TooltipOverflowStrategy.SHIFT_INSIDE -> {
+            val minShift = -anchorX
+            val maxShift = parentWidth - anchorX - tooltipWidth
+            if (maxShift < minShift) minShift else edgeAwareShift.coerceIn(minShift, maxShift)
         }
     }
 }

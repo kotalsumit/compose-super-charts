@@ -205,8 +205,9 @@ fun LineChart(
                     modifier = Modifier.height(chartHeight),
                     verticalArrangement = Arrangement.SpaceBetween
                 ) {
-                    for (i in maxY downTo 1) {
-                        val value = i * stepValue
+                    val ticks = config.yAxisTickProvider?.invoke(maxOfY, maxY)
+                        ?: (1..maxY).map { i -> i * stepValue }
+                    ticks.sortedDescending().forEach { value ->
                         val label = config.yAxisTickFormatter?.invoke(value)
                             ?: config.valueFormatter?.invoke(value)
                             ?: value.formatWithUnit(unitType)

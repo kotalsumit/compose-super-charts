@@ -35,6 +35,8 @@ data class GaugeChartStyleConfig(
     val padding: Dp = 16.dp,
     val tooltipAutoDismissMs: Long? = null,
     val showTooltipCloseButton: Boolean = false,
+    val tooltipAnchor: TooltipAnchor = TooltipAnchor.AUTO,
+    val tooltipOverflowStrategy: TooltipOverflowStrategy = TooltipOverflowStrategy.SHIFT_INSIDE,
     val tooltipBackgroundColor: Color = Color.White,
     val tooltipBorderColor: Color = Color(0x33000000),
     val tooltipLabelTextStyle: TextStyle = TextStyle(color = Color.Gray, fontSize = 11.sp, fontWeight = FontWeight.Normal),

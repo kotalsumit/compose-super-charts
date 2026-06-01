@@ -24,5 +24,7 @@ data class BubbleChartStyleConfig(
     val padding: Dp = 16.dp,
     val tooltipAutoDismissMs: Long? = null,
     val showTooltipCloseButton: Boolean = false,
+    val tooltipAnchor: TooltipAnchor = TooltipAnchor.AUTO,
+    val tooltipOverflowStrategy: TooltipOverflowStrategy = TooltipOverflowStrategy.SHIFT_INSIDE,
     val animationDuration: Int = 500
 )

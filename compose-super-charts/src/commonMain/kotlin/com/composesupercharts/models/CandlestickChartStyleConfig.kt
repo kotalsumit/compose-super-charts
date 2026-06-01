@@ -42,6 +42,10 @@ data class CandlestickChartStyleConfig(
     val animationDuration: Int = 500,
     val tooltipAutoDismissMs: Long? = null,
     val showTooltipCloseButton: Boolean = false,
+    val tooltipAnchor: TooltipAnchor = TooltipAnchor.AUTO,
+    val tooltipOverflowStrategy: TooltipOverflowStrategy = TooltipOverflowStrategy.SHIFT_INSIDE,
     val isScrollable: Boolean = false,
-    val candleWidth: Dp = 16.dp
+    val candleWidth: Dp = 16.dp,
+    val yAxisTickFormatter: ((Float) -> String)? = null,
+    val yAxisTickProvider: ((maxY: Float, steps: Int) -> List<Float>)? = null
 )

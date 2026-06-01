@@ -300,7 +300,9 @@ fun BarChart(
                                         tooltipLabelTextStyle = config.tooltipLabelTextStyle,
                                         tooltipValueTextStyle = config.tooltipValueTextStyle,
                                         tooltipAutoDismissMs = config.tooltipAutoDismissMs,
-                                        showTooltipCloseButton = config.showTooltipCloseButton
+                                        showTooltipCloseButton = config.showTooltipCloseButton,
+                                        tooltipAnchor = config.tooltipAnchor,
+                                        tooltipOverflowStrategy = config.tooltipOverflowStrategy
                                     ),
                                     onClose = { selectedIndex = null }
                                 )
@@ -314,13 +316,17 @@ fun BarChart(
                         modifier = Modifier.fillMaxWidth().height(48.dp).padding(horizontal = 16.dp),
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
-                        for (i in 0..maxX) {
+                    val ticks = config.xAxisTickProvider?.invoke(maxOfX, maxX)
+                        ?: (0..maxX).map { i -> i * (maxOfX / maxX) }
+                    ticks.forEach { tick ->
                             ChartText(
-                                text = (i * (maxOfX / maxX)).toInt().toString(),
+                                text = config.xAxisTickFormatter?.invoke(tick)
+                                    ?: config.valueFormatter?.invoke(tick)
+                                    ?: tick.toInt().toString(),
                                 style = config.xAxisLabelTextStyle,
                                 modifier = Modifier.padding(top = 8.dp)
                             )
-                        }
+                    }
                     }
                 }
             }

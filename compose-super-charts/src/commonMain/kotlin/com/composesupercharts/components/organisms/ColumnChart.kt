@@ -160,9 +160,13 @@ fun ColumnChart(
                     modifier = Modifier.weight(1f).padding(end = 8.dp),
                     verticalArrangement = androidx.compose.foundation.layout.Arrangement.SpaceBetween
                 ) {
-                    for (i in maxY downTo 0) {
+                    val ticks = config.yAxisTickProvider?.invoke(maxOfY, maxY)
+                        ?: (0..maxY).map { i -> i * (maxOfY / maxY) }
+                    ticks.sortedDescending().forEach { tick ->
                         ChartText(
-                            text = (i * (maxOfY / maxY)).toInt().toString(),
+                            text = config.yAxisTickFormatter?.invoke(tick)
+                                ?: config.valueFormatter?.invoke(tick)
+                                ?: tick.toInt().toString(),
                             style = config.yAxisLabelTextStyle,
                             modifier = Modifier.padding(start = 4.dp)
                         )
@@ -324,7 +328,9 @@ fun ColumnChart(
                                         tooltipLabelTextStyle = config.tooltipLabelTextStyle,
                                         tooltipValueTextStyle = config.tooltipValueTextStyle,
                                         tooltipAutoDismissMs = config.tooltipAutoDismissMs,
-                                        showTooltipCloseButton = config.showTooltipCloseButton
+                                        showTooltipCloseButton = config.showTooltipCloseButton,
+                                        tooltipAnchor = config.tooltipAnchor,
+                                        tooltipOverflowStrategy = config.tooltipOverflowStrategy
                                     ),
                                     onClose = { selectedIndex = null }
                                 )

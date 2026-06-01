@@ -30,12 +30,14 @@ The library is being prepared for release. The sample app is the quickest way to
 - Canvas-based chart rendering.
 - Per-chart data and style configuration objects.
 - Shared tooltip component with edge clamping, optional close button, and auto-dismiss timing.
+- Tooltip anchor and overflow strategies for product-specific placement.
 - Shared legends with top, bottom, and hidden positions.
 - Legend alignment, padding, row/flow/column layout modes, row spacing, and single-series visibility controls.
 - Optional legend item toggling for supported multi-series charts.
 - Optional value labels and formatter callbacks where the chart supports them.
 - Null-aware line and area rendering with configurable gap behavior.
 - Separate y-axis, x-axis, tooltip, and accessibility formatters for line-style charts.
+- Optional tick providers for generated axes when product screens need exact business-friendly tick values.
 - Custom tooltip and legend renderer hooks for product-specific UI.
 - Optional `ChartScaffold` and `AnalyticsChartCard` wrappers for chart headers, overlays, footers, summary values, and product-specific actions.
 - Empty, loading, and error state helpers through `ChartDisplayState` and `ChartStateView`.
@@ -168,9 +170,12 @@ LineChart(
         legendContentPadding = PaddingValues(horizontal = 0.dp),
         legendLayoutMode = LegendLayoutMode.ROW,
         xAxisLabelRotation = -35f,
+        tooltipAnchor = TooltipAnchor.POINT_TOP,
+        tooltipOverflowStrategy = TooltipOverflowStrategy.SHIFT_INSIDE,
         nullPointBehavior = NullPointBehavior.BreakSegment,
         areaFillBehavior = AreaFillBehavior.CloseToBaselinePerSegment,
         yAxisTickFormatter = { value -> value.toInt().toString() },
+        yAxisTickProvider = { _, _ -> listOf(30f, 20f, 10f) },
         tooltipValueFormatter = { value -> "${value.toInt()} units" },
         showTooltipCloseButton = true,
         tooltipAutoDismissMs = 2500
@@ -181,6 +186,8 @@ LineChart(
 For product UIs that need their own tooltip or legend presentation, pass `tooltipContent`, `legendItemRenderer`, or `legendMarkerRenderer` in `ChartStyleConfig`. These hooks are optional; the built-in tooltip and legend remain the default.
 
 Use `ChartScaffold` when the chart needs local header, footer, or overlay content without creating another app-side wrapper. Use `AnalyticsChartCard` when a product screen wants a reusable card with a title, summary value, action slot, and chart content.
+
+Use tick providers only when the default evenly spaced ticks are not enough. Formatters control labels; providers control the actual values shown on the axis.
 
 ## Contributing
 

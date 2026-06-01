@@ -40,6 +40,8 @@ data class ScatterChartStyleConfig(
     val padding: Dp = 32.dp,
     val tooltipAutoDismissMs: Long? = null,
     val showTooltipCloseButton: Boolean = false,
+    val tooltipAnchor: TooltipAnchor = TooltipAnchor.AUTO,
+    val tooltipOverflowStrategy: TooltipOverflowStrategy = TooltipOverflowStrategy.SHIFT_INSIDE,
     val animationDuration: Int = 500,
     val showCrosshair: Boolean = true,
     val valueFormatter: ((Float) -> String)? = null

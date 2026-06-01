@@ -266,7 +266,9 @@ fun ScatterChart(
                             tooltipLabelTextStyle = config.tooltipLabelTextStyle,
                             tooltipValueTextStyle = config.tooltipValueTextStyle,
                             tooltipAutoDismissMs = config.tooltipAutoDismissMs,
-                            showTooltipCloseButton = config.showTooltipCloseButton
+                            showTooltipCloseButton = config.showTooltipCloseButton,
+                            tooltipAnchor = config.tooltipAnchor,
+                            tooltipOverflowStrategy = config.tooltipOverflowStrategy
                         ),
                         onClose = { selectedPoint = null }
                     )

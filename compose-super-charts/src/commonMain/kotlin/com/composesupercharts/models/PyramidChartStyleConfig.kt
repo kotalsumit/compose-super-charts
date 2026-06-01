@@ -33,5 +33,7 @@ data class PyramidChartStyleConfig(
     val showLegendWhenSingleSeries: Boolean = true,
     val tooltipAutoDismissMs: Long? = null,
     val showTooltipCloseButton: Boolean = false,
+    val tooltipAnchor: TooltipAnchor = TooltipAnchor.AUTO,
+    val tooltipOverflowStrategy: TooltipOverflowStrategy = TooltipOverflowStrategy.SHIFT_INSIDE,
     val animationDuration: Int = 500
 )

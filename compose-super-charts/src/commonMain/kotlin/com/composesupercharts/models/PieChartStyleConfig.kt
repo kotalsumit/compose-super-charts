@@ -35,6 +35,8 @@ data class PieChartStyleConfig(
     val legendShapeRadius: Float = 6f,
     val tooltipAutoDismissMs: Long? = null,
     val showTooltipCloseButton: Boolean = false,
+    val tooltipAnchor: TooltipAnchor = TooltipAnchor.AUTO,
+    val tooltipOverflowStrategy: TooltipOverflowStrategy = TooltipOverflowStrategy.SHIFT_INSIDE,
     val animationDuration: Int = 500,
     val centerLabel: String? = null,
     val centerValue: String? = null,

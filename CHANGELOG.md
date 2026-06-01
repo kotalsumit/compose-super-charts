@@ -12,6 +12,7 @@ This file tracks release-ready changes in Compose Super Charts. Keep entries sho
 
 ### Interaction
 - Added shared tooltip edge clamping across chart implementations.
+- Added tooltip anchor and overflow strategy controls for charts that use the shared tooltip component.
 - Improved tooltip placement near right edges and lower chart rows.
 - Added optional tooltip close buttons and auto-dismiss timing.
 - Added custom tooltip content hooks for line-style charts.
@@ -29,6 +30,7 @@ This file tracks release-ready changes in Compose Super Charts. Keep entries sho
 - Added accessibility descriptions for chart semantics, including area, combined, and range charts.
 - Added null-gap handling for line and area charts so missing values do not fall to zero.
 - Added separate axis, tooltip, x-axis, and accessibility formatter hooks for line-style charts.
+- Added tick provider callbacks for generated line, column, bar, range, and candlestick axes.
 - Added explicit null point and area fill behavior policies for line and area charts.
 - Improved candlestick width and y-axis spacing when the y-axis is visible.
 - Improved range chart tooltip anchoring for bottom rows and reversed intervals.

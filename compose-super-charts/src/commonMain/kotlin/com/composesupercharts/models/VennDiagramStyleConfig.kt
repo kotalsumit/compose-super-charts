@@ -32,5 +32,7 @@ data class VennDiagramStyleConfig(
     val circleRadiusScale: Float = 0.9f,
     val tooltipAutoDismissMs: Long? = null,
     val showTooltipCloseButton: Boolean = false,
+    val tooltipAnchor: TooltipAnchor = TooltipAnchor.AUTO,
+    val tooltipOverflowStrategy: TooltipOverflowStrategy = TooltipOverflowStrategy.SHIFT_INSIDE,
     val animationDuration: Int = 500
 )

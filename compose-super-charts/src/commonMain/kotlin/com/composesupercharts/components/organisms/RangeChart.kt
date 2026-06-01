@@ -141,7 +141,9 @@ fun RangeChart(
                                 tooltipLabelTextStyle = config.tooltipLabelTextStyle,
                                 tooltipValueTextStyle = config.tooltipValueTextStyle,
                                 tooltipAutoDismissMs = config.tooltipAutoDismissMs,
-                                showTooltipCloseButton = config.showTooltipCloseButton
+                                showTooltipCloseButton = config.showTooltipCloseButton,
+                                        tooltipAnchor = config.tooltipAnchor,
+                                        tooltipOverflowStrategy = config.tooltipOverflowStrategy
                             ),
                             onClose = { selectedIndex = null }
                         )
@@ -157,10 +159,14 @@ fun RangeChart(
                     modifier = Modifier.weight(1f),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    for (step in 0..config.axisStepCount.coerceAtLeast(1)) {
-                        val value = minValue + (range * step / config.axisStepCount.coerceAtLeast(1))
+                    val stepCount = config.axisStepCount.coerceAtLeast(1)
+                    val ticks = config.axisTickProvider?.invoke(maxValue, stepCount)
+                        ?: (0..stepCount).map { step -> minValue + (range * step / stepCount) }
+                    ticks.forEach { value ->
                         ChartText(
-                            text = config.valueFormatter?.invoke(value) ?: value.toInt().toString(),
+                            text = config.axisTickFormatter?.invoke(value)
+                                ?: config.valueFormatter?.invoke(value)
+                                ?: value.toInt().toString(),
                             style = config.valueTextStyle,
                             maxLines = 1
                         )

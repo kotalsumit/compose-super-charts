@@ -34,5 +34,7 @@ data class HeatmapChartStyleConfig(
     val padding: Dp = 16.dp,
     val animationDuration: Int = 500,
     val tooltipAutoDismissMs: Long? = null,
-    val showTooltipCloseButton: Boolean = false
+    val showTooltipCloseButton: Boolean = false,
+    val tooltipAnchor: TooltipAnchor = TooltipAnchor.AUTO,
+    val tooltipOverflowStrategy: TooltipOverflowStrategy = TooltipOverflowStrategy.SHIFT_INSIDE
 )
