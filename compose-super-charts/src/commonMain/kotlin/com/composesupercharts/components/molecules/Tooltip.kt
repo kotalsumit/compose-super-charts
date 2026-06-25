@@ -32,10 +32,9 @@ import com.composesupercharts.models.TooltipBubbleData
 import com.composesupercharts.models.TooltipAnchor
 import com.composesupercharts.models.TooltipOverflowStrategy
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.*
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.zIndex
 import kotlinx.coroutines.delay
 
@@ -217,11 +216,11 @@ fun TooltipBubble(
                                 onClick = onClose,
                                 modifier = Modifier.fillMaxSize()
                             ) {
-                                Icon(
-                                    imageVector = Icons.Default.Close,
-                                    contentDescription = "Close Tooltip",
-                                    tint = config.tooltipLabelTextStyle.color.copy(alpha = 0.8f),
-                                    modifier = Modifier.size(12.dp)
+                                Text(
+                                    text = "\u00D7",
+                                    style = config.tooltipLabelTextStyle,
+                                    color = config.tooltipLabelTextStyle.color.copy(alpha = 0.8f),
+                                    textAlign = TextAlign.Center
                                 )
                             }
                         }
