@@ -1,47 +1,47 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import com.vanniktech.maven.publish.SonatypeHost
 
 plugins {
     kotlin("multiplatform")
+    id("org.jetbrains.kotlin.plugin.compose")
     id("com.android.library")
     id("org.jetbrains.compose")
     id("com.vanniktech.maven.publish")
 }
 
+val libraryVersion = "1.2.0"
+val composeVersion = "1.10.2"
+val composeMaterial3Version = "1.9.0"
+
 group = "io.github.kotalsumit"
-version = "1.1.1"
+version = libraryVersion
 
 kotlin {
     androidTarget {
-        compilations.all {
-            kotlinOptions {
-                jvmTarget = "17"
-            }
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_17)
         }
     }
     
-    jvm("desktop")
-    
-    listOf(
-        iosX64(),
-        iosArm64(),
-        iosSimulatorArm64()
-    ).forEach { iosTarget ->
-        iosTarget.binaries.framework {
-            baseName = "ChartLibrary"
-            isStatic = true
+    jvm("desktop") {
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_17)
         }
     }
+    
+    iosX64()
+    iosArm64()
+    iosSimulatorArm64()
     
     sourceSets {
         val desktopMain by getting
         
         commonMain.dependencies {
-            implementation(compose.runtime)
-            implementation(compose.foundation)
-            implementation(compose.material3)
-            implementation(compose.ui)
-            @OptIn(org.jetbrains.compose.ExperimentalComposeLibrary::class)
-            implementation(compose.components.resources)
+            api("org.jetbrains.compose.runtime:runtime:$composeVersion")
+            api("org.jetbrains.compose.foundation:foundation:$composeVersion")
+            api("org.jetbrains.compose.ui:ui:$composeVersion")
+            implementation("org.jetbrains.compose.material3:material3:$composeMaterial3Version")
+            implementation("org.jetbrains.compose.components:components-resources:$composeVersion")
         }
         desktopMain.dependencies {
             implementation(compose.desktop.currentOs)
@@ -73,7 +73,7 @@ mavenPublishing {
     coordinates(
         groupId = "io.github.kotalsumit",
         artifactId = "compose-super-charts",
-        version = "1.1.1"
+        version = libraryVersion
     )
 
     pom {
